@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Habit Tracker</h1>
+    <p class="subtitle">Suivez vos habitudes au quotidien</p>
+  </header>
+
+  <main class="container">
+    <section class="day-picker card">
+      <div class="week-strip" id="weekStrip"></div>
+      <div class="date-row">
+        <label for="datePicker">Ou choisissez une date :</label>
+        <input type="date" id="datePicker" />
+        <button id="todayBtn" class="btn-ghost">Aujourd'hui</button>
+      </div>
+      <p class="selected-day" id="selectedDayLabel"></p>
+    </section>
+
+    <section class="add-habit card">
+      <h2>Ajouter une habitude</h2>
+      <form id="addHabitForm" class="habit-form">
+        <input
+          type="text"
+          id="habitName"
+          placeholder="Nom de l'habitude (ex. Lire)"
+          required
+        />
+        <select id="habitType">
+          <option value="check">À cocher</option>
+          <option value="quantify">À quantifier</option>
+        </select>
+        <input
+          type="number"
+          id="habitGoal"
+          min="1"
+          placeholder="Objectif"
+          class="hidden"
+        />
+        <input
+          type="text"
+          id="habitUnit"
+          placeholder="Unité (ex. verres, min)"
+          class="hidden"
+        />
+        <button type="submit" class="btn-primary">Ajouter</button>
+      </form>
+    </section>
+
+    <section class="habits card">
+      <div class="habits-header">
+        <h2>Mes habitudes</h2>
+        <span id="progressBadge" class="badge">0 / 0</span>
+      </div>
+      <ul id="habitList" class="habit-list"></ul>
+      <p id="emptyState" class="empty-state hidden">
+        Aucune habitude pour l'instant. Ajoutez-en une !
+      </p>
+    </section>
+
+    <section class="actions card">
+      <button id="emailBtn" class="btn-primary">
+        Envoyer le récapitulatif par courriel
+      </button>
+      <button id="resetDayBtn" class="btn-ghost">
+        Réinitialiser ce jour
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
